@@ -1,0 +1,4 @@
+WRN 2026-03-15T11:01:33.013 ?.37561    server_start:199: Failed to start server: operation not permitted: /var/folders/qb/xbqprn7954s03zczf3x8txcr0000gn/T/nvim.andrew/n9kLWs/nvim.37561.0
+WRN 2026-03-15T11:01:36.271 ?.37565    server_start:199: Failed to start server: operation not permitted: /var/folders/qb/xbqprn7954s03zczf3x8txcr0000gn/T/nvim.andrew/8mnxo7/nvim.37565.0
+WRN 2026-03-15T11:05:34.848 ?.37601    server_start:199: Failed to start server: operation not permitted: /var/folders/qb/xbqprn7954s03zczf3x8txcr0000gn/T/nvim.andrew/1kfV9r/nvim.37601.0
+WRN 2026-03-15T11:05:41.536 ?.37604    server_start:199: Failed to start server: operation not permitted: /var/folders/qb/xbqprn7954s03zczf3x8txcr0000gn/T/nvim.andrew/Oosnm8/nvim.37604.0

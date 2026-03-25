@@ -1,0 +1,38 @@
+{
+  "lsp": {
+    "typescript": {
+      "command": "typescript-language-server",
+      "args": ["--stdio"]
+    },
+    "markdown": {
+      "command": "/Users/tai/.local/share/nvim/mason/bin/marksman"
+    },
+    "*": {
+      "command": "neocrush"
+    }
+  },
+  "$schema": "https://charm.land/crush.json",
+  "mcp": {
+    "neocrush": {
+      "command": "neocrush",
+      "type": "stdio"
+    },
+    "context7": {
+      "command": "bunx",
+      "type": "stdio",
+      "args": ["@upstash/context7-mcp"]
+    }
+  },
+  "options": {
+    "skills_paths": ["~/.config/crush/skills"]
+  },
+  "permissions": {
+    "allowed_tools": [
+      "mcp_neocrush_editor_context",
+      "mcp_neocrush_show_locations",
+      "mcp_context7_resolve-library-id",
+      "mcp_context7_get-library-docs",
+      "mcp_context7_query-docs"
+    ]
+  }
+}

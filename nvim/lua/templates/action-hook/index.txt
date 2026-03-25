@@ -1,0 +1,56 @@
+import { useFetchStatus } from "hooks";
+import { ${SERVICE_NAME} } from "services";
+
+import type {
+  ${PASCAL_SERVICE_NAME}Params,
+  ${PASCAL_SERVICE_NAME}Data,
+  ${PASCAL_SERVICE_NAME}Response,
+} from "services";
+import type { StoreAction } from "types";
+
+/* ============================================================================
+= Helpers
+============================================================================ */
+
+/* ============================================================================
+= Types
+============================================================================ */
+
+type Params = ${PASCAL_SERVICE_NAME}Params;
+type Response = ${PASCAL_SERVICE_NAME}Response;
+
+/* ============================================================================
+= Action Hook
+============================================================================ */
+
+export function use${NAME}(): StoreAction<Response, Params> {
+  const status = useFetchStatus();
+
+  async function request(args: Params): Response {
+    status.start();
+    const response = await ${SERVICE_NAME}(args);
+
+    if (response.data) {
+      status.succeed();
+      // TODO: do stuff
+    } else {
+      status.fail(response.error);
+    }
+  
+  return response;
+
+  }
+
+  return {
+    isFetching: status.isFetching,
+    isError: status.isError,
+    isSuccess: status.isSuccess,
+    isUnfetched: status.isUnfetched,
+    errorMessage: status.errorMessage,
+    errorCode: status.errorCode,
+    request,
+    reset: status.reset,
+  };
+}
+
+

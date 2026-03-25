@@ -1,0 +1,4 @@
+.${CLASSNAME} {
+  display: flex;
+  flex: 1;
+}

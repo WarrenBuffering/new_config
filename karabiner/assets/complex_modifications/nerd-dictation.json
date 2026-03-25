@@ -1,0 +1,72 @@
+{
+  "title": "Nerd Dictation F-keys (F9 start, F8 stop, F7 undo)",
+  "rules": [
+    {
+      "description": "F9 → Nerd Dictation START",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f9"
+          },
+          "to": [
+            {
+              "shell_command": "/bin/bash -lc 'source ~/dev/nerd-dictation/.venv/bin/activate && ~/dev/nerd-dictation/nerd-dictation begin --input=SOX --output=STDOUT --vosk-model-dir ~/.config/nerd-dictation/model >/dev/null 2>&1 &'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "F8 → Nerd Dictation STOP",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f8"
+          },
+          "to": [
+            {
+              "shell_command": "/bin/bash -lc '~/dev/nerd-dictation/nerd-dictation end >/dev/null 2>&1'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "F7 → nerd-dictation cancel (no output)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f7"
+          },
+          "to": [
+            {
+              "shell_command": "/bin/bash -lc '~/dev/nerd-dictation/nerd-dictation cancel >/dev/null 2>&1'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "F6 → Undo (send Cmd+Z)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f6"
+          },
+          "to": [
+            {
+              "key_code": "z",
+              "modifiers": [
+                "command"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

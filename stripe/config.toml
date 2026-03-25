@@ -1,0 +1,13 @@
+color = ''
+project-name = 'default'
+
+[default]
+account_id = 'acct_1NdxoeEpxHDv4WJJ'
+device_name = 'Andrews-MacBook-Pro.local'
+display_name = 'Twitter'
+live_mode_api_key = 'rk_live_***********************************************************************************************hKkR'
+live_mode_key_expires_at = '2026-06-17'
+live_mode_pub_key = 'pk_live_51NdxoeEpxHDv4WJJrb3qynuJK7Irw4C5Wz01k13lPScqDuJyzt7liTmNSSncy18TrIZ0yoZn49yY3XVfgU7L5r2D00eThTw1hC'
+test_mode_api_key = 'sk_test_51NdxoeEpxHDv4WJJDyHUM09c36eNBEvVULhIOpkepz4Yr6UFPASCc4sdDo7QAANmQPcLqIBwVHMNQasc9fEXrjxl007wJ8ARId'
+test_mode_key_expires_at = '2026-06-17'
+test_mode_pub_key = 'pk_test_51NdxoeEpxHDv4WJJOw1tRTszgHbyJpGh5O71ASEeCZrNQPQhAVYulTjWV3Gn1g5jfn6tVH06flywOjZR0JaWuSZK00OiOIKDpX'

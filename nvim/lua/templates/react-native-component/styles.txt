@@ -1,0 +1,43 @@
+import type { ViewStyle } from "react-native";
+
+import { StyleSheet } from "react-native";
+import { ThemeName } from "theme";
+
+/* ============================================================================
+= Common (Shared) Styles
+============================================================================ */
+
+type Styles = {
+  ${CLASSNAME}: ViewStyle;
+};
+
+const baseStyles = StyleSheet.create<Styles>({
+  ${CLASSNAME}: {
+  flex: 1,
+},
+});
+
+/* ============================================================================
+= Themed Styles
+============================================================================ */
+
+const darkStyles = StyleSheet.create<Styles>({
+  ...baseStyles,
+});
+
+const lightStyles = StyleSheet.create<Styles>({
+  ...baseStyles
+});
+
+/* ============================================================================
+= Exports
+============================================================================ */
+
+const styles: { [key in ThemeName]: StyleSheet.NamedStyles<Styles> } = {
+  [ThemeName.DARK]: darkStyles,
+  [ThemeName.LIGHT]: lightStyles,
+};
+
+export default styles;
+export type { Styles };
+

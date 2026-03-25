@@ -1,0 +1,55 @@
+
+import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+
+const STORAGE_KEY = '${CLASSNAME}';
+
+/* ============================================================================
+= Types =======================================================================
+============================================================================ */
+
+type ${NAME}StoreState = {
+  isHydrated: boolean;
+  shouldFetch: boolean;
+};
+
+type ${NAME}StoreActions = {
+  reset(): void;
+  setIsHydrated(isHydrated: boolean): void;
+  update(data: Partial<${NAME}StoreState>): void;
+};
+
+/* ============================================================================
+= Initial State ===============================================================
+============================================================================ */
+
+const initialState: ${NAME}StoreState = {
+  isHydrated: false,
+  shouldFetch: true,
+};
+
+/* ============================================================================
+= Store =======================================================================
+============================================================================ */
+
+const use${NAME}Store = create<${NAME}StoreState & ${NAME}StoreActions>()(
+  persist(
+    (set) => ({
+      ...initialState,
+      update: (data) => set({ ...data }),
+      setIsHydrated: (isHydrated) => set({ isHydrated }),
+      reset: () => set({ ...initialState }),
+    }),
+    {
+      name: STORAGE_KEY,
+      version: 1,
+      storage: createJSONStorage(() => localStorage),
+    }
+  )
+);
+
+/* ============================================================================
+= Exports =====================================================================
+============================================================================ */
+
+export { use${NAME}Store };

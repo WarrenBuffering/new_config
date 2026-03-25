@@ -1,0 +1,326 @@
+import './styles.css';
+
+import React, { useState, useEffect, useCallback } from 'react';
+import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
+
+/* ============================================================================
+= Config ======================================================================
+============================================================================ */
+
+/* ============================================================================
+= Types =======================================================================
+============================================================================ */
+
+// Define your route parameters
+type RouteParams = {
+  id: string;
+  // Add other route parameters
+};
+
+// Define your location state type
+type LocationState = {
+  from?: string;
+  referrer?: string;
+  previousData?: any;
+  // Add other state properties
+};
+
+// Component props
+type ${NAME}Props = {
+  // Add any props if needed
+};
+
+/* ============================================================================
+= Main Component ==============================================================
+============================================================================ */
+
+function ${NAME}(props: ${NAME}Props): React.ReactElement {
+
+  /* ====================================
+  = Navigation Hooks
+  ==================================== */
+
+  const params = useParams<RouteParams>();
+  const navigate = useNavigate();
+  const location = useLocation() as { state: LocationState };
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  /* ====================================
+  = State
+  ==================================== */
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [data, setData] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  /* ====================================
+  = Navigation 
+  ==================================== */
+
+  const { id } = params;
+  const { state } = location;
+  
+  // Get query parameters with defaults
+  const tab = searchParams.get('tab') || 'info';
+  const page = parseInt(searchParams.get('page') || '1', 10);
+  const sort = searchParams.get('sort') || 'default';
+  const view = searchParams.get('view') || 'list';
+
+  /* ====================================
+  = Helper Methods
+  ==================================== */
+
+  // Update multiple query parameters while preserving others
+  const updateQueryParams = useCallback((newParams: Record<string, string | null>) => {
+    const updatedParams = new URLSearchParams(searchParams);
+    
+    Object.entries(newParams).forEach(([key, value]) => {
+      if (value === null) {
+        updatedParams.delete(key);
+      } else {
+        updatedParams.set(key, value);
+      }
+    });
+    
+    setSearchParams(updatedParams);
+  }, [searchParams, setSearchParams]);
+  
+  // Navigation helpers
+  const goToDetail = useCallback((detailId: string) => {
+    navigate(`/details/${detailId}`, {
+      state: { 
+        from: location.pathname,
+        referrer: 'templated-name'
+      }
+    });
+  }, [navigate, location.pathname]);
+
+  const goBack = useCallback(() => {
+    if (state?.from) {
+      navigate(state.from);
+    } else {
+      navigate(-1);
+    }
+  }, [navigate, state]);
+
+  /* ====================================
+  = Services 
+  ==================================== */
+
+  const fetchData = useCallback(async () => {
+    if (!id) return;
+    
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      // Replace with your API call
+      const response = await fetch(`/api/resource/${id}?tab=${tab}&page=${page}`);
+      
+      if (!response.ok) {
+        throw new Error(`API error: ${response.status}`);
+      }
+      
+      const result = await response.json();
+      setData(result);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unknown error occurred');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [id, tab, page]);
+
+  /* ====================================
+  = Lifecycle Effects
+  ==================================== */
+
+  useEffect(() => {
+    // Load data when route params or important query params change
+    fetchData();
+  }, [fetchData]);
+
+  // Track page views or other analytics
+  useEffect(() => {
+    // Example: analytics tracking
+    console.log(`Page viewed: ${id} with tab ${tab}`);
+    
+    // Cleanup function
+    return () => {
+      console.log(`Leaving page: ${id}`);
+    };
+  }, [id, tab]);
+
+  /* ====================================
+  = Event Handlers
+  ==================================== */
+
+  const handleTabChange = (newTab: string) => {
+    updateQueryParams({ tab: newTab, page: '1' }); // Reset page when tab changes
+  };
+
+  const handlePageChange = (newPage: number) => {
+    updateQueryParams({ page: newPage.toString() });
+  };
+
+  const handleSortChange = (newSort: string) => {
+    updateQueryParams({ sort: newSort });
+  };
+
+  const handleViewChange = (newView: string) => {
+    updateQueryParams({ view: newView });
+  };
+
+  /* ====================================
+  = Render Methods
+  ==================================== */
+  const renderTabs = () => (
+    <div className="tabs">
+      <button 
+        className={tab === 'info' ? 'active' : ''} 
+        onClick={() => handleTabChange('info')}>
+        Information
+      </button>
+      <button 
+        className={tab === 'details' ? 'active' : ''} 
+        onClick={() => handleTabChange('details')}>
+        Details
+      </button>
+      <button 
+        className={tab === 'related' ? 'active' : ''} 
+        onClick={() => handleTabChange('related')}>
+        Related
+      </button>
+    </div>
+  );
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <div className="loading-state">Loading...</div>;
+    }
+    
+    if (error) {
+      return (
+        <div className="error-state">
+          <p>Error: {error}</p>
+          <button onClick={fetchData}>Retry</button>
+        </div>
+      );
+    }
+    
+    return (
+      <div className="content">
+        {tab === 'info' && (
+          <div className="tab-content">
+            <h2>Information</h2>
+            <p>Content for the info tab goes here.</p>
+          </div>
+        )}
+        
+        {tab === 'details' && (
+          <div className="tab-content">
+            <h2>Details</h2>
+            <p>Content for the details tab goes here.</p>
+          </div>
+        )}
+        
+        {tab === 'related' && (
+          <div className="tab-content">
+            <h2>Related</h2>
+            <p>Content for the related tab goes here.</p>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderControls = () => (
+    <div className="controls">
+      <div className="view-controls">
+        <label>View:</label>
+        <select value={view} onChange={(e) => handleViewChange(e.target.value)}>
+          <option value="list">List</option>
+          <option value="grid">Grid</option>
+          <option value="compact">Compact</option>
+        </select>
+      </div>
+      
+      <div className="sort-controls">
+        <label>Sort:</label>
+        <select value={sort} onChange={(e) => handleSortChange(e.target.value)}>
+          <option value="default">Default</option>
+          <option value="name">Name</option>
+          <option value="date">Date</option>
+          <option value="price">Price</option>
+        </select>
+      </div>
+    </div>
+  );
+
+  const renderPagination = () => (
+    <div className="pagination">
+      <button 
+        disabled={page <= 1} 
+        onClick={() => handlePageChange(page - 1)}>
+        Previous
+      </button>
+      <span className="page-indicator">Page {page}</span>
+      <button onClick={() => handlePageChange(page + 1)}>
+        Next
+      </button>
+    </div>
+  );
+
+  /* ====================================
+  = Main Render
+  ==================================== */
+  return (
+    <div className="${CLASSNAME}">
+      <header className="screen-header">
+        <button className="back-button" onClick={goBack}>
+          ← Back
+        </button>
+        <h1>Screen Title: {id}</h1>
+        {state?.referrer && (
+          <div className="referrer">From: {state.referrer}</div>
+        )}
+      </header>
+
+      {/* Tabs */}
+      {renderTabs()}
+      
+      {/* View and Sort Controls */}
+      {renderControls()}
+
+      {/* Main Content */}
+      {renderContent()}
+      
+      {/* Pagination */}
+      {renderPagination()}
+      
+      {/* Navigation Actions */}
+      <div className="actions">
+        <button onClick={() => goToDetail('sample-id')}>
+          View Details
+        </button>
+        <button onClick={() => navigate('/')}>
+          Go Home
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+= Helper Components ============================================================
+============================================================================ */
+
+/* ============================================================================
+= Helper Methods ==============================================================
+============================================================================ */
+
+/* ============================================================================
+= Exports =====================================================================
+============================================================================ */
+
+export default ${NAME};
+export type { ${NAME}Props };
